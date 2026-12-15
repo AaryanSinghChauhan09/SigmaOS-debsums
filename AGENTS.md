@@ -1,0 +1,33 @@
+# AGENTS.md — SigmaOS-debsums
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy --all-targets -- -D warnings
+cargo fmt --check
+```
+
+## Rules
+
+- No unsafe code (`#![forbid(unsafe_code)]`).
+- No hardcoded secrets — env vars or secret manager only.
+- GPL-3.0-or-later. SigmaOS identity only; no upstream project references.
+- Single `main` branch; tests follow AAA pattern.
+- Component manifest: `COMPONENT.toml`. Interconnect: `tools-sigmaos.sh`.
+- NO DEMO & NO STUB — real working code only.
+- Fidelity target: byte-identical observable behaviour vs the reference
+  tool where applicable.
+
+## Component notes
+
+- `debsums`-compatible package integrity checker: verifies installed files
+  against `/var/lib/dpkg/info/*.md5sums` using `dpkg-query`,
+  `dpkg-divert`, `dpkg --compare-versions`, and `dpkg-deb` metadata —
+  mirroring the reference tool's delegation model.
+- Options: `-a/--all`, `-e/--config`, `-c/--changed`, `-l/--list-missing`,
+  `-s/--silent`, `-x/--report-mismatches`, `-m/--md5sums=FILE`,
+  `-r/--root=DIR`, `-d/--admindir=DIR`, `-p/--deb-path`,
+  `-g/--generate`, `--no-locale-purge`, `--no-prelink`,
+  `--ignore-obsolete`, `--ignore-permissions`, `--help`, `--version`.

@@ -1,0 +1,33 @@
+[package]
+name = "sigmaos-debsums"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+authors = ["SigmaOS Contributors"]
+description = "debsums-compatible MD5 verification of installed Debian packages"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-debsums"
+license = "GPL-3.0-or-later"
+keywords = ["sigmaos", "os", "debian", "packages"]
+categories = ["os"]
+publish = false
+
+[lib]
+name = "sigmaos_debsums"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "debsums"
+path = "src/main.rs"
+
+[dependencies]
+thiserror = "1.0"
+sigmaos-md5sum = { path = "../SigmaOS-md5sum" }
+
+[dev-dependencies]
+pretty_assertions = "1.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

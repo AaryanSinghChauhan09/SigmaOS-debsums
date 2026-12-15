@@ -1,0 +1,16 @@
+[component]
+name = "SigmaOS-debsums"
+tier = 3
+stability = "beta"
+language = "rust"
+description = "debsums-compatible check of installed package files against dpkg md5sums metadata"
+upstream = []
+
+[contract]
+provides = ["debsums", "sigmaos-debsums"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "cargo test"
+next_milestone = "--generate md5sums authoring for .deb archives"
