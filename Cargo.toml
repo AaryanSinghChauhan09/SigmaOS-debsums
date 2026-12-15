@@ -22,7 +22,7 @@ path = "src/main.rs"
 
 [dependencies]
 thiserror = "1.0"
-sigmaos-md5sum = { path = "../SigmaOS-md5sum" }
+sigmaos-md5sum = { git = "https://github.com/AaryanSinghChauhan09/SigmaOS-md5sum.git", rev = "3e00769f09d3f50e477ea1aaa1f5e3bbb97cc2f2" }
 
 [dev-dependencies]
 pretty_assertions = "1.4"
