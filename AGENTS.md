@@ -31,3 +31,7 @@ cargo fmt --check
   `-r/--root=DIR`, `-d/--admindir=DIR`, `-p/--deb-path`,
   `-g/--generate`, `--no-locale-purge`, `--no-prelink`,
   `--ignore-obsolete`, `--ignore-permissions`, `--help`, `--version`.
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-debsums-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
