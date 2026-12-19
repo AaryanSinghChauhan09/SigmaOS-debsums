@@ -18,6 +18,17 @@ dpkg `--path-exclude`/`--path-include` rules, localepurge, prelink, and
 `Replaces`-based file ownership. Exit status accumulates per-file and
 per-package failures exactly like the reference tool.
 
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-debsums_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS Debian
+overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
+installs as `/usr/bin/sigmaos-debsums` — deliberately **not**
+`/usr/bin/debsums` — so it cannot collide with the Debian `debsums`
+package. `tests/build-deb.sh` verifies the package. Flags:
+`--debug`, `--output=DIR`, `--version=VER` (default `0.1.0-1` from
+`Cargo.toml`).
+
 ## Build & Test
 
 ```sh
