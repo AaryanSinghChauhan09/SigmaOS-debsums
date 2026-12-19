@@ -14,7 +14,7 @@ Use this skill whenever modifying `SigmaOS-debsums` code, manifests, tests, or d
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
 - **Provides:** `debsums`, `sigmaos-debsums`
 - **Depends On:** None declared
-- **Test Evidence:** cargo test
+- **Test Evidence:** cargo test; `tests/build-deb.sh` green — installs as `/usr/bin/sigmaos-debsums` (never `/usr/bin/debsums`, Debian debsums collision)
 - **Next Milestone:** --generate md5sums authoring for .deb archives
 
 ## 2. Source of Truth
