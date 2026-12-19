@@ -1,8 +1,9 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! debsums — verify installed package files against dpkg md5sums metadata.
 //!
-//! Faithful port of the reference `debsums` tool: delegates package metadata
-//! to `dpkg-query`/`dpkg-divert`/`dpkg-deb`/`dpkg --compare-versions`,
-//! honours conffiles, diversions, dpkg path rules, localepurge and prelink.
+//! Delegates package metadata to `dpkg-query`/`dpkg-divert`/`dpkg-deb`/
+//! `dpkg --compare-versions`, and honours conffiles, diversions, dpkg path
+//! rules, localepurge, and prelink.
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
