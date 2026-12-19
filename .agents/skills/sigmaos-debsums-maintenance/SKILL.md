@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debsums-maintenance
-description: Maintain SigmaOS-debsums (system): debsums-compatible check of installed package files against dpkg md5sums metadata
+description: "Maintain SigmaOS-debsums (system): debsums-compatible check of installed package files against dpkg md5sums metadata"
 ---
 
 # SigmaOS-debsums Maintenance & Parity Skill
