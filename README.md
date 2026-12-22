@@ -5,7 +5,7 @@ sums recorded by the package manager.
 
 - **Category:** system / package integrity
 - **Language:** Rust
-- **Provides:** `debsums`
+- **Provides:** `debsums`, `sigmaos-debsums`
 
 Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
 multi-repository component ecosystem.
