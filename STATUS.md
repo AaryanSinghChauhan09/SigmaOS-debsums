@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides: debsums, sigmaos-debsums
+- Provides:  `debsums`, `sigmaos-debsums`
 - Depends on: sigmaos-md5sum (streaming MD5), system dpkg-query/dpkg-divert/dpkg-deb
 - Interconnect hook: `tools-sigmaos.sh`
 
