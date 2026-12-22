@@ -6,7 +6,7 @@ debsums-compatible check of installed package files against dpkg md5sums metadat
 
 SigmaOS-debsums is a SigmaOS component. **Language:** rust · **Tier:** 3 · **Stability:** beta
 
-**Provides:** `debsums` `sigmaos-debsums`
+**Provides:** `debsums`, `sigmaos-debsums`
 
 **Depends on:** (none)
 
