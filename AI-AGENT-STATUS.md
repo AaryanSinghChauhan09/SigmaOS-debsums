@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 3 source file(s), ~2172 LOC + 3 shell script(s), ~209 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 2
-- **Last commit:** docs: add Debian-track readiness and maintenance notes to wiki (2026-12-23)
+- **Last commit:** chore: declare GPL-3.0-or-later license in manifest (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
