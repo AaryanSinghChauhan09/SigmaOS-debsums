@@ -40,6 +40,12 @@ cargo test
 
 GPL-3.0-or-later — see [LICENSE](LICENSE).
 
+## What's next
+
+- Declared next milestone: --generate md5sums authoring for .deb archives
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## See Also
 
 - [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
