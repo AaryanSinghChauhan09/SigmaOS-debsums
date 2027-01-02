@@ -2,6 +2,7 @@
 
 - [Home](Home.md)
 - [debsums_Wiki](debsums_Wiki.md) — SigmaOS-debsums Component Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-debsums — Development Plan
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-debsums — Regression Matrix
 - [SIGMAOS-DEBSUMS_Wiki](SIGMAOS-DEBSUMS_Wiki.md) — SigmaOS-SigmaOS-debsums Component Wiki
 
