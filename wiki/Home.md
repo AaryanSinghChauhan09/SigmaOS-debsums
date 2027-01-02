@@ -1,32 +1,73 @@
-# SigmaOS-debsums Wiki
+# SigmaOS-debsums
 
-Welcome to the SigmaOS-debsums documentation.
+debsums-compatible check of installed package files against dpkg md5sums metadata
 
-debsums-compatible check of installed package files against dpkg md5sums metadata.
+**Status:** Implemented · stability `beta` · rust · GPL-3.0-or-later
 
-## Pages
+## Component Contract
 
-- [debsums_Wiki](debsums_Wiki.md)
+- **Provides:** `debsums`, `sigmaos-debsums`
+- **Depends on:** none declared
+- **Test evidence:** `cargo test; tests/build-deb.sh: dpkg-deb pack + --help`
+- **Next milestone:** --generate md5sums authoring for .deb archives
 
-## Quick links
+## Overview
 
-- [README](../README.md) — quick-start and usage
-- [COMPONENT.toml](../COMPONENT.toml) — SigmaOS component metadata
-- [STATUS.md](../STATUS.md) — component status and agent notes
+debsums-compatible verification of installed package files against the MD5
+sums recorded by the package manager.
 
-## Debian-track readiness
+- **Category:** system / package integrity
+- **Language:** Rust
+- **Provides:** `debsums`, `sigmaos-debsums`
 
-Ships as a `sigmaos-*` `.deb` in the `trixie-sigmaos` apt overlay
-(`scripts/build-deb.sh`, `deb-lintian` CI gate). Open release gates —
-signed publish via `SigmaOS-pkgs-deb`, HTTPS hosting via
-`SIGMAOS_DEB_REPO_URL`, installed-system `apt install` +
-piuparts/autopkgtest verification — are tracked in `STATUS.md`
-"Debian-track readiness". Fleet release checklist: SigmaOS-meta
-`STATUS.md` "Debian-edition readiness".
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
 
-## Maintenance & R&D (Debian-like stability)
+## Behaviour
 
-- Track Debian `debsums` stable releases and backport safe integrity-check semantics compatible with SigmaOS identity.
-- Maintain a compatibility matrix: every `debsums` option vs. Debian reference behavior, with exit-code fidelity notes.
-- Regression watch: run `debsums` differential tests (32/32 byte-identical cases) on every Debian point release in CI; record results in `wiki/Regression-matrix.md`.
-- Research: streaming checksum verification with BLAKE3/SHA-256 for faster installed-file audits on large rootfs trees.
+Checks files installed by Debian packages against
+`/var/lib/dpkg/info/<package>.md5sums`, honouring conffiles, diversions,
+dpkg `--path-exclude`/`--path-include` rules, localepurge, prelink, and
+`Replaces`-based file ownership. Exit status accumulates per-file and
+per-package failures exactly like the reference tool.
+
+## Packaging
+
+`scripts/build-deb.sh` builds the binary with cargo and packs it as
+`sigmaos-debsums_<ver>_<arch>.deb` via `dpkg-deb` for the SigmaOS Debian
+overlay (`SigmaOS-pkgs-deb`, suite `trixie-sigmaos`). The binary
+installs as `/usr/bin/sigmaos-debsums` — deliberately **not**
+`/usr/bin/debsums` — so it cannot collide with the Debian `debsums`
+package. `tests/build-deb.sh` verifies the package. Flags:
+`--debug`, `--output=DIR`, `--version=VER` (default `0.1.0-1` from
+`Cargo.toml`).
+
+## Build & Test
+
+```sh
+cargo build
+cargo test
+```
+
+## License
+
+GPL-3.0-or-later — see [LICENSE](LICENSE).
+
+## What's next
+
+- Declared next milestone: --generate md5sums authoring for .deb archives
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+## See Also
+
+- [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) — fleet connector & registry
+- [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) — fleet status & agent guide
+- [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) — bootable images + installers
+
+## Links
+
+- [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-debsums)
+- [README](../README.md) · [AGENTS](../AGENTS.md) · [COMPONENT.toml](../COMPONENT.toml)
+- [SigmaOS Fleet Registry](https://github.com/AaryanSinghChauhan09/SigmaOS)
+- [SigmaOS Documentation](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)

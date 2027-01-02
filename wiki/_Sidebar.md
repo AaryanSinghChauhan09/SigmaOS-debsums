@@ -1,6 +1,6 @@
 ## SigmaOS-debsums
 
-- [Home](Home.md) — SigmaOS-debsums Wiki
+- [Home](Home.md)
 - [debsums_Wiki](debsums_Wiki.md) — SigmaOS-debsums Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-SigmaOS-debsums — Regression Matrix
 - [SIGMAOS-DEBSUMS_Wiki](SIGMAOS-DEBSUMS_Wiki.md) — SigmaOS-SigmaOS-debsums Component Wiki
